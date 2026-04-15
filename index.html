@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Dose Street House -Bem Vindo Ao Nosso  Cardápio Online</title>
+    
+    <style>
+        body {
+       font-family: 'Arial Black', Arial, sans-serif;margin: 0;
+            padding: 0;
+            /* ativvando a imagem de corretamente */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/14752.jpg');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: repeat;
+            background-attachment: fixed;
+        
+            line-height: 1.8;
+            color: #F5F5F5;
+        }
+        header {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid #FFD700;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://via.placeholder.com/1200x400?text=Espetos+Grelhados');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        header p {
+            font-size: 1.2em;
+            margin: 10px 0 0 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            animation: fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .menu-section {
+            margin: 20px auto;
+            max-width: 1000px;
+            padding: 25px;
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 4px solid #FFD700;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+        .menu-section h2 {
+            color: #FFD700;
+            border-bottom: 4px solid #8B0000;
+            padding-bottom: 15px;
+            font-size: 2.2em;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 2px solid #FFD700;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .item:last-child {
+            border-bottom: none;
+        }
+        .item-image {
+            width: 120px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+            border: 2px solid #FFD700;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #FFD700;
+        }
+        .item-description {
+            color: #F5F5F5;
+            margin: 5px 0;
+        }
+        .welcome-section {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B0000;
+            text-align: center;
+            padding: 40px 20px;
+            margin: 20px auto;
+            max-width: 1000px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .welcome-content h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .welcome-content p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        .welcome-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .info-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+        }
+        .info-item h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .info-item p {
+            margin: 0;
+            color: #555;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #8B0000;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .item-selection label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .submit-button {
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .submit-button:hover {
+            background-color: #DC143C;
+        }
+        @media (max-width: 768px) {
+            .menu-section {
+                margin: 10px;
+                padding: 15px;
+            }
+            .item {
+                flex-direction: column;
+                text-align: center;
+            }
+            .item-image {
+                width: 150px;
+                height: 112px;
+                margin-bottom: 10px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            header p {
+                font-size: 1em;
+            }
+        }
+        footer {
+            background-image: url('https://via.placeholder.com/1200x400?text=Obrigado+pela+Visita');
+            background-size: cover;
+            background-position: center;
+            color: #FFD700;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 40px;
+            position: relative;
+            border-top: 5px solid #8B0000;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            z-index: 1;
+        }
+        .footer-content {
+            position: relative;
+            z-index: 2;
+        }
+        .footer-content h2 {
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            color: #FFD700;
+        }
+        .footer-content p {
+            font-size: 1.2em;
+            margin: 10px 0 0 0;
+            color: #F5F5F5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Alta Dose Street House</h1>
+        <p>O melhor da cidade</p>
+    </header>
+
+    <section class="welcome-section">
+        <div class="welcome-content">
+            <h2>Bem-vindo à Alta Dose!</h2>
+            <p>Desfrute dos melhores espetos da cidade, preparados com ingredientes frescos e temperos especiais. Nossa carta de bebidas inclui opções refrescantes e licores premium para acompanhar sua refeição. Venha provar a diferença!</pimages>
+            <img src="https://via.placeholder.com/400x300?text=Espetos+Saborosos" alt="Espetos Saborosos" class="welcome-image">
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <h2>Espetos</h2>
+        <div class="item">
+            <img class="item-image" src="https://receitas.wap.ind.br/wp-content/uploads/2025/04/espetinho-de-carne-1080x640.jpg " alt="Espeto de Carne">
+            <div class="item-details">
+                <div class="item-name">Espeto de Carne</div>
+                <div class="item-description">Suculento espeto de carne bovina, temperado com ervas especiais.</div>
+                <div class="item-price">R$ 25,00</div>
+            </div>
+        </div>
+        <div class="item">
+            <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThvDjnMv6aIN61kzpC_djXD1Cz4JTjg_dGvw&s=10&ec=121633969" alt="Espeto de Frango">
+            <div class="item-details">
+                <div class="item-name">Espeto de Frango</div>
+                <div class="item-description">Espeto de frango grelhado, com tempero caseiro.</div>
+                <div class="item-price">R$ 20,00</div>
+            </div>
+        </div>
+        <div class="item">
+            <img class="item-image" src="https://f.i.uol.com.br/fotografia/2022/07/04/165693530862c2d38cc5019_1656935308_3x2_rt.jpg" alt="Espeto Misto">
+            <div class="item-details">
+                <div class="item-name">Espeto Misto</div>
+                <div class="item-description">Combinação de carne bovina e frango, para os indecisos.</div>
+                <div class="item-price">R$ 28,00</div>
+            </div>
+        </div>
+        <div class="item">
+            <img class="item-image" src="https://receitason.com/wp-content/uploads/2023/04/espetinho-linguica-de-porco.jpg" alt="Espeto de Linguiça">
+            <div class="item-details">
+                <div class="item-name">Espeto de Linguiça</div>
+                <div class="item-description">Espeto de linguiça, assado lentamente para máxima suculência.</div>
+                <div class="item-price">R$ 22,00</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <h2>Acompanhamentos</h2>
+        <div class="item">
+            <img class="item-image" src="https://receitas123.com/wp-content/uploads/2023/06/molho-verde-caseiro.png" alt="Molhos Caseiros e Pimenta">
+            <div class="item-details">
+                <div class="item-name">molhos caseiros e pimenta</div>
+                <div class="item-description">Molhos caseiros e pimenta, perfeito para acompanhar os espetos.</div>
+                <div class="item-price">R$ 8,00</div>
+            </div>
+        </div>
+
+        <div class="item">
+            <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO3AXvO3Hq0PppO9C-8FFdgnGVDu81E-JcZA&s=10&ec=121633969" alt="Salada Verde">
+            <div class="item-details">
+                <div class="item-name">Farofa caseira</div>
+                <div class="item-description">Farofa crocante com bacon.</div>
+                <div class="item-price">R$ 10,00</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <h2>Bebidas</h2>
+        <div class="item">
+            <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvixS3bvxyTRmzO33R_P867tChlgruy5XRqQ&s =10&ec=121633969" alt="Refrigerante Lata">
+            <div class="item-details">
+                <div class="item-name">Refrigerante Lata</div>
+                <div class="item-description">Coca-Cola, Guaraná, Sprite ou Fanta.</div>
+                <div class="item-price">R$ 5,00</div>
+            </div>
+        </div>
+        <div class="item">
+            <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ9KtgOkqgdxST7zC_mvPMpRJfHqwUPvCZ8g&s=10&ec=121633969" alt="Cerveja">
+            <div class="item-details">
+                <div class="item-name">Cerveja</div>
+                <div class="item-description">Cerveja Brahma ou Skol, 600ml.</div>
+                <div class="item-price">R$ 8,00</div>
+            </div>
+        </div>
+        <div class="item">
+            <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThzVIGhGcjZI6vePc6uS_ZQhx-mtxXsWnSHA&s=10&ec=121633969" alt="Suco Natural">
+            <div class="item-details">
+                <div class="item-name">Suco Natural</div>
+                <div class="item-description">Suco de laranja, limão ou maracujá.</div>
+                <div class="item-price">R$ 7,00</div>
+            </div>
+        </div>
+        <div class="item">
+            <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdypCvRra00wAVDRgn2y_S11FLetOM2EZ-Gg&s=10&ec=121633969" alt="Vinho Tinto">
+            <div class="item-details">
+                <div class="item-name">Vinho Tinto</div>
+                <div class="item-description">Taça de vinho tinto seco, ideal para acompanhar os espetos.</div>
+                <div class="item-price">R$ 15,00</div>
+            </div>
+        </div>
+        <div class="item">
+            <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFpUM97gNXBnN0ulc-Urp7hEPNZrWJV7M6fQ&s=10&ec=121633969" alt="Whisky">
+            <div class="item-details">
+                <div class="item-name">Whisky</div>
+                <div class="item-description">Dose de whisky escocês ou americano, puro ou com gelo.</div>
+                <div class="item-price">R$ 20,00</div>
+            </div>
+        </div>
+        <div class="item">
+            <img class="item-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZAJfNMMZ5OYXmA8Az0thPwu7mNgUF_TEay9xKIcjJwVoiCUMb9mdSqGAjwTUpjGpI51WcyTLUeHWgd2Fsr_XKyISPh8iRRzlzc5kMxBO61w0mM8g&s=10&ec=121633969" alt="Caipirinha">
+            <div class="item-details">
+                <div class="item-name">Caipirinha</div>
+                <div class="item-description">Clássica caipirinha de limão com cachaça.</div>
+                <div class="item-price">R$ 12,00</div>
+            </div>
+        </div>
+        <div class="item">
+            <img class="item-image" src="https://www.tendaatacado.com.br/dicas/wp-content/uploads/2023/08/Topo-TEN-como-preparar-drinks-ok.jpg " alt="Cocktail da Casa">
+            <div class="item-details">
+                <div class="item-name">Cocktail da Casa</div>
+                <div class="item-description">Mistura especial com frutas tropicais e vodka.</div>
+                <div class="item-price">R$ 18,00</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <h2>Fazer Pedido</h2>
+        <form id="order-form" action="mailto:pedidos@altadosestreet.com" method="post" enctype="text/plain">
+            <div class="form-group">
+                <label for="name">Nome:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Telefone:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="address">Endereço (para entrega ou retirada):</label>
+                <textarea id="address" name="address" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Itens do Pedido:</label>
+                <div class="item-selection">
+                    <label><input type="checkbox" name="item" value="Espeto de Carne - R$25"> Espeto de Carne - R$25</label><br>
+                    <label><input type="checkbox" name="item" value="Espeto de Frango - R$20"> Espeto de Frango - R$20</label><br>
+                    <label><input type="checkbox" name="item" value="Espeto Misto - R$28"> Espeto Misto - R$28</label><br>
+                    <label><input type="checkbox" name="item" value="Espeto de Porco - R$22"> Espeto de Porco - R$22</label><br>
+                    <label><input type="checkbox" name="item" value="Batata Frita - R$15"> Batata Frita - R$15</label><br>
+                    <label><input type="checkbox" name="item" value="Cerveja - R$8"> Cerveja - R$8</label><br>
+                    <!-- Adicione mais itens conforme necessário -->
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="notes">Observações:</label>
+                <textarea id="notes" name="notes" rows="3"></textarea>
+            </div>
+            <button type="submit" class="submit-button">Enviar Pedido</button>
+        </form>
+    </section>
+
+    <section class="menu-section">
+        <h2>Informações Importantes</h2>
+        <div class="info-item">
+            <h3>Formas de Pagamento</h3>
+            <p>Aceitamos dinheiro, cartão de crédito/débito, PIX e vale-refeição.</p>
+        </div>
+        <div class="info-item">
+            <h3>Endereços de Retirada</h3>
+            <p>Rua das Espetarias, 123 - Centro, Cidade - SP<br>Horário: 11h às 23h</p>
+        </div>
+        <div class="info-item">
+            <h3>Comer no Local</h3>
+            <p>Sim! Temos mesas disponíveis para consumo no local, com ambiente ao ar livre e música ambiente.</p>
+        </div>
+        <div class="info-item">
+            <h3>Tempo de Preparo</h3>
+            <p>Os pedidos levam entre 15 a 20 minutos para ficarem prontos, dependendo do volume.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Alta Dose Street House</h2>
+            <p>Obrigado pela visita! Esperamos vê-lo em breve.</p>
+            <p>&copy; 2026 Alta Dose Street House. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
